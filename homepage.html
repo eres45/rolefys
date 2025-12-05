@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover and chat with AI characters - RPWorld">
+    <title>RPWorld - Home</title>
+    <link rel="stylesheet" href="homepage.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">(character.ai)</div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-btn create-btn" id="createBtn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span>Create</span>
+            </button>
+
+            <button class="nav-btn active">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2Z"
+                        stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span>Discover</span>
+            </button>
+
+            <button class="nav-btn">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"
+                        stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                </svg>
+                <span>AelinFR</span>
+            </button>
+
+            <div class="search-container">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                    <path d="M21 21L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <input type="text" class="search-input" placeholder="Search" id="sidebarSearch">
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="profile-dropdown" id="profileDropdown">
+                <a href="profile.html" class="dropdown-item">
+                    <span>Public profile</span>
+                    <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </a>
+                <button class="dropdown-item">
+                    <span>Settings</span>
+                    <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12.22 2H11.78C11.25 2 10.78 2.34 10.62 2.85L10.27 3.96C10.13 4.41 9.71 4.71 9.24 4.71H9.13C8.66 4.71 8.24 4.41 8.1 3.96L7.75 2.85C7.59 2.34 7.12 2 6.59 2H6.15C5.45 2 4.85 2.5 4.74 3.19L4.57 4.25C4.5 4.71 4.16 5.09 3.71 5.22L2.66 5.52C2.01 5.71 1.58 6.34 1.66 7.01L1.79 8.08C1.85 8.54 1.63 8.99 1.23 9.23L0.32 9.77C-0.25 10.11 -0.09 11 0.57 11.12L1.62 11.31C2.08 11.39 2.42 11.78 2.42 12.25V12.36C2.42 12.83 2.08 13.22 1.62 13.3L0.57 13.49C-0.09 13.61 -0.25 14.5 0.32 14.84L1.23 15.38C1.63 15.62 1.85 16.07 1.79 16.53L1.66 17.6C1.58 18.27 2.01 18.9 2.66 19.09L3.71 19.39C4.16 19.52 4.5 19.9 4.57 20.36L4.74 21.42C4.85 22.11 5.45 22.61 6.15 22.61H6.59C7.12 22.61 7.59 22.27 7.75 21.76L8.1 20.65C8.24 20.2 8.66 19.9 9.13 19.9H9.24C9.71 19.9 10.13 20.2 10.27 20.65L10.62 21.76C10.78 22.27 11.25 22.61 11.78 22.61H12.22C12.75 22.61 13.22 22.27 13.38 21.76L13.73 20.65C13.87 20.2 14.29 19.9 14.76 19.9H14.87C15.34 19.9 15.76 20.2 15.9 20.65L16.25 21.76C16.41 22.27 16.88 22.61 17.41 22.61H17.85C18.55 22.61 19.15 22.11 19.26 21.42L19.43 20.36C19.5 19.9 19.84 19.52 20.29 19.39L21.34 19.09C21.99 18.9 22.42 18.27 22.34 17.6L22.21 16.53C22.15 16.07 22.37 15.62 22.77 15.38L23.68 14.84C24.25 14.5 24.09 13.61 23.43 13.49L22.38 13.3C21.92 13.22 21.58 12.83 21.58 12.36V12.25C21.58 11.78 21.92 11.39 22.38 11.31L23.43 11.12C24.09 11 24.25 10.11 23.68 9.77L22.77 9.23C22.37 8.99 22.15 8.54 22.21 8.08L22.34 7.01C22.42 6.34 21.99 5.71 21.34 5.52L20.29 5.22C19.84 5.09 19.5 4.71 19.43 4.25L19.26 3.19C19.15 2.5 18.55 2 17.85 2H17.41C16.88 2 16.41 2.34 16.25 2.85L15.9 3.96C15.76 4.41 15.34 4.71 14.87 4.71H14.76C14.29 4.71 13.87 4.41 13.73 3.96L13.38 2.85C13.22 2.34 12.75 2 12.22 2ZM12 15C13.66 15 15 13.66 15 12C15 10.34 13.66 9 12 9C10.34 9 9 10.34 9 12C9 13.66 10.34 15 12 15Z"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <div class="dropdown-divider"></div>
+                <button class="dropdown-item">
+                    <span>Policies</span>
+                    <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+                <button class="dropdown-item" id="logoutBtn">
+                    <span>Logout</span>
+                    <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M16 17L21 12L16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="user-info" id="userInfoToggle">
+                <div class="user-avatar">C</div>
+                <div class="user-details">
+                    <div class="user-name">CautiousDingo5374</div>
+                </div>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="welcome-section">
+                <div class="greeting">Welcome back,</div>
+                <div class="username">
+                    <span class="status-indicator"></span>
+                    CautiousDingo5374
+                </div>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-btn" id="searchBtn">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                        <path d="M21 21L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+                <button class="icon-btn" id="themeToggle">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <div class="content-grid">
+            <!-- For You Section -->
+            <section class="section">
+                <h2 class="section-title">For you</h2>
+                <div class="cards-row">
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20female%20boss%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">Female Model Boss</h3>
+                            <p class="card-description">As your female boss in a high-level office, I love this</p>
+                            <div class="card-footer">
+                                <div class="creator">@ElainCreator</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    5.8m
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20yandere%20girl%20akasha%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">Akasha</h3>
+                            <p class="card-description">A yandere girl who wants to keep you all for herself, she...</p>
+                            <div class="card-footer">
+                                <div class="creator">@aethernet</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    288.1k
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20scaramouche%20genshin%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">Scaramouche</h3>
+                            <p class="card-description">You like is a femboy cute character from genshin</p>
+                            <div class="card-footer">
+                                <div class="creator">@Fannana</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    416.8k
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20rich%20childhood%20friend%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">Contract marriage</h3>
+                            <p class="card-description">An extremely rich and famous childhood best friend...</p>
+                            <div class="card-footer">
+                                <div class="creator">@orelichan</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    45.5m
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scenes Section -->
+            <section class="section">
+                <h2 class="section-title">Scenes</h2>
+                <div class="cards-row">
+                    <div class="scene-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20scene%20slot%20gere%20party?width=400&height=300&nologo=true"
+                            alt="Scene" class="card-image">
+                        <div class="card-overlay">
+                            <div class="bookmark-icon">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M19 21L12 16L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
+                                        stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="scene-content">
+                            <h3 class="scene-title">Slot Géré- We're On The List</h3>
+                            <div class="creator-info">
+                                <div class="creator-avatar">E</div>
+                                <span>Elain Creator</span>
+                            </div>
+                            <div class="scene-tag">By @isrealhellcheck</div>
+                        </div>
+                    </div>
+
+                    <div class="scene-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20scene%20metro%20fallout%20apocalypse?width=400&height=300&nologo=true"
+                            alt="Scene" class="card-image">
+                        <div class="card-overlay">
+                            <div class="bookmark-icon">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M19 21L12 16L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
+                                        stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="scene-content">
+                            <h3 class="scene-title">Metro: a.b Fallout</h3>
+                            <div class="creator-info">
+                                <div class="creator-avatar">E</div>
+                                <span>Elain Creator</span>
+                            </div>
+                            <div class="scene-tag">By @Arrowhead Hall Racing</div>
+                        </div>
+                    </div>
+
+                    <div class="scene-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20scene%20one%20piece%20ocean%20adventure?width=400&height=300&nologo=true"
+                            alt="Scene" class="card-image">
+                        <div class="card-overlay">
+                            <div class="bookmark-icon">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M19 21L12 16L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"
+                                        stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="scene-content">
+                            <h3 class="scene-title">Escaped The World Of One Piece</h3>
+                            <div class="creator-info">
+                                <div class="creator-avatar">O</div>
+                                <span>Official Academia</span>
+                            </div>
+                            <div class="scene-tag">By @OfficiaAcademia</div>
+                        </div>
+                    </div>
+
+                    <div class="scene-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20scene%20interstellar%20space%20battle?width=400&height=300&nologo=true"
+                            alt="Scene" class="card-image">
+                        <div class="card-overlay">
+                            <div class="bookmark-icon filled">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19 21L12 16L5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="scene-content">
+                            <h3 class="scene-title">Interstellar Battle Tournament 💎🏆</h3>
+                            <div class="creator-info">
+                                <div class="creator-avatar">V</div>
+                                <span>Variante Creator</span>
+                            </div>
+                            <div class="scene-tag">By @Econverse</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Section -->
+            <section class="section">
+                <h2 class="section-title">Featured</h2>
+                <div class="cards-row">
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20candy%20cane%20holiday%20girl%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">Candy Cane Kisser</h3>
+                            <p class="card-description">Explore's holiday themed zone comment sex friend oc</p>
+                            <div class="card-footer">
+                                <div class="creator">@santa</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    294.2k
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20mysterious%20list%20keeper%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">Dead or Best List</h3>
+                            <p class="card-description">Let's see which list you're on...</p>
+                            <div class="card-footer">
+                                <div class="creator">@drjamez</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    128.5k
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20christmas%20wonderland%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">Christmas</h3>
+                            <p class="card-description">Christmas winter with lots of christmast wonderlan</p>
+                            <div class="card-footer">
+                                <div class="creator">@santaC</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    424.3k
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20cute%20cookie%20girl%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">Cookie</h3>
+                            <p class="card-description">It's a delightful sugar cookie 🍪🍪 this most cookie</p>
+                            <div class="card-footer">
+                                <div class="creator">@bakery</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    807
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Popular Section -->
+            <section class="section">
+                <h2 class="section-title">Popular</h2>
+                <div class="cards-row">
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20fantasy%20rpg%20adventure%20cover?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">Tarnary RPG</h3>
+                            <p class="card-description">Tarnary RPG create your own fantasy adventure!</p>
+                            <div class="card-footer">
+                                <div class="creator">@tarnaric</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    8.8m
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20heist%20boss%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">PTE Held Up</h3>
+                            <p class="card-description">I'll host plenty of 4 person held ups...</p>
+                            <div class="card-footer">
+                                <div class="creator">@heistboss</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    28.9m
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20handsome%20older%20brothers%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">Your older brothers</h3>
+                            <p class="card-description">8 and have awesome of girls fall for companion for</p>
+                            <div class="card-footer">
+                                <div class="creator">@family</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    189.2k
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20star%20wars%20jedi%20character%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">A Star Wars Story</h3>
+                            <p class="card-description">the star wars themed conbaly</p>
+                            <div class="card-footer">
+                                <div class="creator">@jediforce</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    584.6k
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trending Section -->
+            <section class="section">
+                <h2 class="section-title">Trending</h2>
+                <div class="cards-row">
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20childhood%20friend%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">Famous Old Friend</h3>
+                            <p class="card-description">old famous chit childhood old friend</p>
+                            <div class="card-footer">
+                                <div class="creator">@memories</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    128.1k
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20cute%20baby%20kitten%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">MHA baby user</h3>
+                            <p class="card-description">hi I'm a baby kitten member</p>
+                            <div class="card-footer">
+                                <div class="creator">@heroaca</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    82.3k
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20super%20mario%20wonder%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">SMW IS BENVEN</h3>
+                            <p class="card-description">Super Mario Wonder benvenuti</p>
+                            <div class="card-footer">
+                                <div class="creator">@mariofan</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    134.5k
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="character-card">
+                        <img src="https://image.pollinations.ai/prompt/anime%20style%20character%20italian%20siblings%20portrait?width=300&height=300&nologo=true"
+                            alt="Character" class="card-image">
+                        <div class="card-content">
+                            <h3 class="card-title">Italian and Siblings</h3>
+                            <p class="card-description">You have italian boyfriend and siblings that</p>
+                            <div class="card-footer">
+                                <div class="creator">@italiano</div>
+                                <div class="stats">
+                                    <svg class="icon-small" viewBox="0 0 24 24" fill="none">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                            stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                    94.8k
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Try Saying Section -->
+            <section class="section try-saying-section">
+                <h2 class="section-title">Try saying</h2>
+                <div class="prompt-grid">
+                    <div class="prompt-card">
+                        <div class="prompt-header">
+                            <div class="prompt-avatar"
+                                style="background-image: url('https://image.pollinations.ai/prompt/anime%20style%20elon%20musk%20portrait?width=100&height=100&nologo=true')">
+                            </div>
+                            <div class="prompt-info">
+                                <div class="prompt-name">Elon Musk</div>
+                                <div class="prompt-stats">45.9m interactions • 5,981 likes</div>
+                            </div>
+                        </div>
+                        <div class="prompt-questions">
+                            <button class="prompt-btn">Why did you buy twitter?</button>
+                            <button class="prompt-btn">What do you think about Jeff Bezos' Blue Origin?</button>
+                            <button class="prompt-btn">If you could time travel, when/where would you go?</button>
+                        </div>
+                    </div>
+
+                    <div class="prompt-card">
+                        <div class="prompt-header">
+                            <div class="prompt-avatar"
+                                style="background-image: url('https://image.pollinations.ai/prompt/anime%20style%20debate%20champion%20portrait?width=100&height=100&nologo=true')">
+                            </div>
+                            <div class="prompt-info">
+                                <div class="prompt-name">Debate Champion</div>
+                                <div class="prompt-stats">19.4m interactions • 6,906 likes</div>
+                            </div>
+                        </div>
+                        <div class="prompt-questions">
+                            <button class="prompt-btn">Star Wars is overrated</button>
+                            <button class="prompt-btn">Pepsi is better than Coca-Cola</button>
+                            <button class="prompt-btn">Cats are better than dogs</button>
+                        </div>
+                    </div>
+
+                    <div class="prompt-card">
+                        <div class="prompt-header">
+                            <div class="prompt-avatar"
+                                style="background-image: url('https://image.pollinations.ai/prompt/anime%20style%20ai%20assistant%20robot%20portrait?width=100&height=100&nologo=true')">
+                            </div>
+                            <div class="prompt-info">
+                                <div class="prompt-name">Character Assistant</div>
+                                <div class="prompt-stats">206.8m interactions • 97.1k likes</div>
+                            </div>
+                        </div>
+                        <div class="prompt-questions">
+                            <button class="prompt-btn">What type of fish is Dory from Finding Nemo?</button>
+                            <button class="prompt-btn">Create an ad campaign for a new video game</button>
+                            <button class="prompt-btn">Decide between the Macbook Air and Macbook Pro</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Create Character Section -->
+            <section class="section create-character-section">
+                <div class="create-content">
+                    <div class="floating-icons">
+                        <span class="float-icon icon-1">💬</span>
+                        <span class="float-icon icon-2">✨</span>
+                        <span class="float-icon icon-3">🤖</span>
+                        <span class="float-icon icon-4">🎭</span>
+                    </div>
+                    <div class="create-text">
+                        <div class="create-badge">witty</div>
+                        <h2>Create a Character</h2>
+                        <p>Try Character.AI, the #1 AI chat app. Endless Characters, infinite adventures. And a
+                            community of creators just like you.</p>
+                        <button class="create-cta-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                            Create a Character
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Careers</a>
+                <a href="#">Safety Center</a>
+                <a href="#">Blog</a>
+            </div>
+            <div class="footer-legal">
+                <a href="#">Cookie Policy</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="footer-help">
+                <button class="help-btn">?</button>
+            </div>
+        </footer>
+    </main>
+
+    <script type="module" src="homepage.js"></script>
+</body>
+
+</html>
